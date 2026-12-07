@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tty</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <img id="bg" class="bg" src="assets/wald_foggy.jpg" alt="">
+
+    <div class="overlay overlay--tint"></div>
+    <div class="overlay overlay--vignette"></div>
+    <div class="fog fog--a"></div>
+    <div class="fog fog--b"></div>
+
+    <canvas id="rain" class="rain"></canvas>
+    <div id="flash" class="flash"></div>
+
+    <section class="content">
+      <h1 class="title fade" style="--delay: 0.1s">tty</h1>
+      <p class="meta fade" style="--delay: 0.26s">21 &middot; Berlin</p>
+      <p class="subtitle fade" style="--delay: 0.4s">comp. science b.sc.</p>
+      <a class="link fade" style="--delay: 0.54s" href="/projects">Projects</a>
+      <a class="mail fade" style="--delay: 0.68s" href="mailto:me@tty.zip">me@tty.zip</a>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

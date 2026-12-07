@@ -1,0 +1,232 @@
+:root {
+  --bg: #0a0c0b;
+  --text: #eef2f0;
+  --serif: Georgia, 'Times New Roman', serif;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --ken-duration: 48s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--serif);
+  color: #eaeeec;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(200, 214, 214, 0.25);
+  color: #fff;
+}
+
+/* ── Scene layers ─────────────────────────────── */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(0.18) brightness(0.82) contrast(1.05) saturate(0.82);
+  animation: ken var(--ken-duration) ease-in-out infinite alternate;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlay--tint {
+  background: linear-gradient(118deg,
+    rgba(9, 13, 12, 0.55) 0%,
+    rgba(9, 13, 12, 0.10) 46%,
+    rgba(9, 13, 12, 0.42) 100%);
+}
+
+.overlay--vignette {
+  background:
+    radial-gradient(140% 110% at 12% 86%, rgba(5, 8, 7, 0.82), rgba(5, 8, 7, 0) 52%),
+    linear-gradient(0deg, rgba(5, 8, 7, 0.72) 0%, rgba(5, 8, 7, 0) 44%),
+    radial-gradient(120% 78% at 50% -6%, rgba(5, 8, 7, 0.45), transparent 44%);
+}
+
+.fog {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  pointer-events: none;
+}
+
+.fog--a {
+  top: -12%;
+  height: 80%;
+  background: radial-gradient(closest-side, rgba(205, 214, 213, 0.06), rgba(205, 214, 213, 0) 70%);
+  filter: blur(34px);
+  animation: fogdrift-a 62s ease-in-out infinite;
+}
+
+.fog--b {
+  left: -20%;
+  bottom: -15%;
+  height: 85%;
+  background: radial-gradient(closest-side, rgba(180, 196, 196, 0.05), rgba(180, 196, 196, 0) 72%);
+  filter: blur(40px);
+  animation: fogdrift-b 80s ease-in-out infinite;
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(130% 95% at 50% 8%,
+    rgba(206, 222, 255, 0.9),
+    rgba(150, 172, 214, 0.16) 55%,
+    rgba(150, 172, 214, 0) 82%);
+}
+
+/* ── Content ──────────────────────────────────── */
+
+.content {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: min(660px, 92vw);
+  padding: clamp(38px, 6vw, 100px);
+}
+
+.fade {
+  animation: fadeup 2s ease both;
+  animation-delay: var(--delay, 0s);
+}
+
+.title {
+  margin-top: clamp(10px, 1.4vw, 20px);
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(72px, 11vw, 150px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: 0 6px 48px rgba(0, 0, 0, 0.55);
+}
+
+.meta {
+  margin-top: clamp(16px, 2vw, 30px);
+  font-size: clamp(11px, 1.05vw, 13px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(224, 230, 228, 0.82);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.subtitle {
+  max-width: min(430px, 84vw);
+  margin-top: clamp(26px, 3.4vw, 46px);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(18px, 2.1vw, 24px);
+  line-height: 1.75;
+  color: rgba(228, 234, 232, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+
+.link,
+.mail {
+  border-bottom: 1px solid;
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.link {
+  margin-top: clamp(24px, 2.8vw, 36px);
+  padding-bottom: 4px;
+  font-size: clamp(10px, 0.95vw, 12px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 230, 0.9);
+  border-color: rgba(220, 228, 226, 0.28);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.mail {
+  margin-top: clamp(30px, 3.6vw, 44px);
+  padding-bottom: 3px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(21px, 2.2vw, 26px);
+  color: var(--text);
+  border-color: rgba(220, 228, 226, 0.4);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.link:hover {
+  color: #fff;
+  border-color: rgba(240, 244, 242, 0.85);
+}
+
+.mail:hover {
+  border-color: rgba(240, 244, 242, 0.9);
+}
+
+/* ── Animations ───────────────────────────────── */
+
+@keyframes ken {
+  from { transform: scale(1.03) translate(0, 0); }
+  to   { transform: scale(1.14) translate(-1.6%, -1.4%); }
+}
+
+@keyframes fogdrift-a {
+  0%, 100% { transform: translate3d(-8%, 3%, 0) scale(1.2); }
+  50%      { transform: translate3d(8%, -4%, 0) scale(1.45); }
+}
+
+@keyframes fogdrift-b {
+  0%, 100% { transform: translate3d(7%, -2%, 0) scale(1.3); }
+  50%      { transform: translate3d(-7%, 4%, 0) scale(1.5); }
+}
+
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
