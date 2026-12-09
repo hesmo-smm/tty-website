@@ -149,7 +149,7 @@ a {
   line-height: 1;
   letter-spacing: 0.02em;
   color: var(--text);
-  text-shadow: 0 6px 48px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 6px 48px rgba(0, 0, 0, 1);
 }
 
 .meta {
@@ -276,7 +276,7 @@ a {
   font-size: clamp(26px, 3.2vw, 38px);
   line-height: 1.15;
   color: var(--text);
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
 }
 
 .project-title em {
@@ -316,7 +316,7 @@ a {
   font-size: clamp(15px, 1.5vw, 18px);
   line-height: 1.7;
   color: rgba(228, 234, 232, 0.85);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
 }
 
 /* ── Animations ───────────────────────────────── */

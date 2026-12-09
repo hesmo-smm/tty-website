@@ -1,9 +1,9 @@
 // Intensity: 0 = off, 1 = normal, 2 = twice as strong (in-between values allowed)
 const CONFIG = {
-  backgroundRain: 2.0, // falling streaks
-  glassRain: 0.3,      // droplets and runnels on the "glass"
+  backgroundRain: 0, //2.0, // falling streaks
+  glassRain: 0, //0.3,      // droplets and runnels on the "glass"
   imageMotion: 0.0,    // slow zoom/pan of the background image
-  lightning: 2.0,      // lightning frequency
+  lightning: 0,//2.0,      // lightning frequency
 };
 
 const rand = (min, range = 0) => min + Math.random() * range;
