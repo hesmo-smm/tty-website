@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tty — projects</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <img id="bg" class="bg" src="assets/wald_foggy.jpg" alt="">
+
+    <div class="overlay overlay--tint"></div>
+    <div class="overlay overlay--vignette"></div>
+    <div class="fog fog--a"></div>
+    <div class="fog fog--b"></div>
+
+    <canvas id="rain" class="rain"></canvas>
+    <div id="flash" class="flash"></div>
+
+    <section class="content content--projects">
+      <a class="back fade" style="--delay: 0.05s" href="/">&larr; tty</a>
+      <h1 class="title title--sm fade" style="--delay: 0.1s">projects</h1>
+
+      <div class="project-list">
+        <article class="project fade" style="--delay: 0.26s">
+          <div class="project-head">
+            <span class="project-index">01</span>
+            <h2 class="project-title">evil twin <em>(but friendly)</em></h2>
+          </div>
+          <p class="project-meta">python &middot; flask &middot; hostapd &middot; nftables</p>
+          <p class="project-desc">
+            Captive-portal framework built for a networking security module at TU Berlin. A rogue access point serves a cloned login page, logs submitted credentials, and gates each client's internet access through nftables — built to show that HTTPS hides content, not destination: DNS queries still leak the visited domain.
+          </p>
+        </article>
+
+        <article class="project fade" style="--delay: 0.4s">
+          <div class="project-head">
+            <span class="project-index">02</span>
+            <h2 class="project-title">keylogger</h2>
+          </div>
+          <p class="project-meta">c &middot; linux evdev</p>
+          <p class="project-desc">
+            Reads raw input events directly off a Linux evdev device node and resolves each key code against the kernel's input-event-codes table — a look at how keystrokes surface at the kernel interface, below anything an application ever sees.
+          </p>
+        </article>
+
+        <article class="project fade" style="--delay: 0.54s">
+          <div class="project-head">
+            <span class="project-index">03</span>
+            <h2 class="project-title">http/1.1 server <span class="project-status">in progress</span></h2>
+          </div>
+          <p class="project-meta">c &middot; sockets</p>
+          <p class="project-desc">
+            An HTTP/1.1 server written from scratch in C. Currently single-threaded; multithreaded request handling is the next piece planned.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
